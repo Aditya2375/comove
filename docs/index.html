@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comove: which sectors are moving together right now</title>
+<meta name="description" content="Rolling correlation of daily returns across the 11 S&P sector ETFs. Fixed -1 to +1 colour scale, every value printed.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fx.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><a class="brand" href="#">comove</a><nav><a href="#map">Map</a><a href="#pair">Pair</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">Sector ETFs · simple daily returns · rolling correlation</p>
+<h1>Who's <em>moving</em><br>together?</h1>
+<p class="lede" id="lede"></p>
+</section>
+<section id="map">
+<div class="ctl">
+<label>End date <input type="date" id="end"></label>
+<label class="rg">Lookback <b id="nv">30</b> returns <input type="range" id="n" min="10" max="120" step="5" value="30"></label>
+<button class="chip" id="play">Replay last 6 months</button>
+</div>
+<p class="stamp" id="stamp" aria-live="polite"></p>
+<div class="mapwrap"><div class="grid" id="grid" role="table" aria-label="Correlation matrix"></div>
+<div class="scale"><span>-1</span><i></i><span>+1</span><em>colour scale fixed, not stretched to the data</em></div></div>
+</section>
+<section id="pair" class="pairbox">
+<h2 id="ph">XLK vs XLF</h2>
+<p class="muted" id="pv"></p>
+<svg id="roll" viewBox="0 0 900 260" role="img" aria-label="Rolling correlation of the selected pair over time"></svg>
+<p class="muted">Click any cell above to choose a pair. The line is the same correlation, recomputed at each date with the same lookback.</p>
+</section>
+<section id="method" class="cols">
+<div><h3>The number</h3><p>Pearson correlation of simple daily returns (close / previous close − 1), the last N returns ending on the end date. It equals pandas <code>rolling(N).corr()</code>; <code>pipeline/ref.py</code> checks the page against pandas.</p></div>
+<div><h3>Read with care</h3><p>A short window is noisy: with 30 returns, a swing of 0.2 can be chance. Correlation measures direction, not size, and is not causation. When many sectors sit near +0.8 together, diversification across them is thin.</p></div>
+<div><h3>Data</h3><p>Adjusted closes for the 11 SPDR Select Sector ETFs (XLK, XLF, XLE, XLV, XLY, XLP, XLI, XLU, XLB, XLRE, XLC) from Yahoo Finance, about three years. Not investment advice.</p></div>
+</section>
+</main>
+<footer><span>comove</span><a href="https://github.com/Aditya2375/comove">Source on GitHub</a></footer>
+<script src="fx.js"></script><script src="app.js"></script></body></html>
